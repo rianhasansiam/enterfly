@@ -34,5 +34,8 @@ export async function uploadImage(file: File): Promise<UploadedImage> {
     cache: "no-store",
   });
 
-  return readApiData<UploadedImage>(response, "Image upload failed.");
+  return readApiData<UploadedImage>(
+    response,
+    `Image upload failed (HTTP ${response.status}). Please try again.`,
+  );
 }
